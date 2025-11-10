@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <title>CALCULATOR</title>
+    <link rel="stylesheet" href="index_files/index.css">
+    <link rel="stylesheet" href="index_files/index.js">
+
+    <style>
+        body {
+            background-color: rgb(22, 22, 75);
+            display: flex;
+        }
+
+        #container {
+            background-color: rgb(70, 70, 177);
+            border: 2px solid rgb(13, 13, 119,0.5);
+            border-radius: 20px;
+            width: 350px;
+            height: 490px;
+            justify-content: space-evenly;
+            box-shadow: 1cap 1cap 1cap 1cap  rgb(13, 13, 119,0.6);
+            margin: 140px 0pc 0pc 0pc;
+        }
+
+        #display {
+            border-radius: 5px;
+            font-size: 40px;
+            margin: 20px;
+            width: 85%;
+            box-shadow: 0px 3px 7px rgb(51, 51, 97);
+            background-color: rgb(41, 41, 68);
+            color: white;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            
+        }
+
+        .button {
+            background-color: rgb(138, 138, 241,0.4);
+            width: 75px;
+            height: 75px;
+            border: 1px solid rgb(51, 51, 117,0.4);
+            border-radius: 20px;
+            box-shadow: 0px 5px 10px 0px rgb(41, 41, 68);
+            color: white;
+          
+        }
+        .button:active {
+            width: 76px;
+            height: 76px;
+            background-color: rgb(51, 51, 97);
+        }
+        .delete{
+             background-color: rgb(138, 138, 241,0.4);
+            width: 75px;
+            height: 75px;
+            border: 1px solid rgb(51, 51, 117);
+            border-radius: 20px;
+            justify-content: space-evenly;
+             box-shadow: 0px 5px 10px 0px rgb(41, 41, 68);
+            color: white;
+        }
+        .delete:active {
+            width: 76px;
+            height: 76px;
+            text-align: center;
+            background-color: rgb(51, 51, 97);
+        } 
+        #calculator {
+            height: 20px;
+            width: 170px;
+            position: absolute;
+            justify-content: center;
+            display: flex;
+            color: white;
+            border-radius: 20px;
+            border: 3px solid rgb(70, 70, 177);
+            margin: 50px 0pc 0pc 5pc;
+            box-shadow: 0px 5px 10px 0px rgb(57, 57, 117);
+            background-color: rgb(37, 37, 235)
+        }   
+        
+
+    </style>
+</head>
+
+<body>
+    <div id="calculator">CALCULATOR</div>
+    <div id="container">
+        <input type="text" id="display" readonly="readonly">
+        <div class="button-container">
+            <button style="color: rgb(255, 0, 0);"  class="button" onclick="currentDisplay='';
+        document.querySelector('#display').value=currentDisplay;">C</button>
+
+            <button style="color: darkorange;" class="delete" onclick="delLast();
+        document.querySelector('display').value=currentDisplay;">Del</button>
+
+            <button style="color: darkorange;" class="button" onclick="currentDisplay=currentDisplay +'%';
+        document.querySelector('#display').value=currentDisplay;">%</button>
+
+            <button style="color: darkorange;" class="button" onclick="currentDisplay=currentDisplay +'+';
+        document.querySelector('#display').value=currentDisplay;">+</button>
+
+            <button class="button" onclick="currentDisplay=currentDisplay +'1';
+        document.querySelector('#display').value=currentDisplay;">1</button>
+
+            <button class="button" onclick="currentDisplay=currentDisplay +'2';
+        document.querySelector('#display').value=currentDisplay;">2</button>
+
+            <button class="button" onclick="currentDisplay=currentDisplay +'3';
+        document.querySelector('#display').value=currentDisplay;">3</button>
+
+            <button style="color: darkorange;" class="button" onclick="currentDisplay=currentDisplay +'-';
+        document.querySelector('#display').value=currentDisplay;">-</button>
+
+            <button class="button" onclick="currentDisplay=currentDisplay +'4';
+        document.querySelector('#display').value=currentDisplay;">4</button>
+
+            <button class="button" onclick="currentDisplay=currentDisplay +'5';
+        document.querySelector('#display').value=currentDisplay;">5</button>
+
+            <button class="button" onclick="currentDisplay=currentDisplay +'6';
+        document.querySelector('#display').value=currentDisplay;">6</button>
+
+            <button style="color: darkorange;" class="button" onclick="currentDisplay=currentDisplay +'*';
+        document.querySelector('#display').value=currentDisplay;">*</button>
+
+
+            <button class="button" onclick="currentDisplay=currentDisplay +'7';
+        document.querySelector('#display').value=currentDisplay;">7</button>
+
+            <button class="button" onclick="currentDisplay=currentDisplay +'8';
+        document.querySelector('#display').value=currentDisplay;">8</button>
+
+            <button class="button" onclick="currentDisplay=currentDisplay +'9';
+        document.querySelector('#display').value=currentDisplay;">9</button>
+
+            <button style="color: darkorange;" class="button" onclick="currentDisplay=currentDisplay +'/';
+        document.querySelector('#display').value=currentDisplay;">/</button>
+        
+            <button class="button" onclick="currentDisplay=currentDisplay +'00';
+        document.querySelector('#display').value=currentDisplay;">00</button>
+
+            <button class="button" onclick="currentDisplay=currentDisplay +'0';
+        document.querySelector('#display').value=currentDisplay;">0</button>
+
+            <button class="button" onclick="currentDisplay=currentDisplay +'.';
+        document.querySelector('#display').value=currentDisplay;">.</button>
+
+           <button style="background-color: darkorange;" class="button" onclick="currentDisplay=eval(currentDisplay);
+        document.querySelector('#display').value=currentDisplay;">=</button>
+
+
+
+        </div>
+    </div>
+
+
+
+
+
+    <script>
+
+        let currentDisplay= '';
+        document.querySelector('#display').value = currentDisplay;
+        let display=document.getElementById('display');
+        function delLast() {
+             currentDisplay = currentDisplay.slice(0, -1);
+            display.value = currentDisplay;
+
+        }
+    </script>
+
+
+</body>
+</html>
